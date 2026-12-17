@@ -8,7 +8,7 @@ import type { Category } from "@/db/schema";
 
 const TONES = ["bg-signal text-white", "bg-hazard text-ink", "bg-paper text-ink", "bg-ink text-paper", "bg-signal text-white", "bg-hazard text-ink"];
 const EASE = "cubic-bezier(.77,0,.18,1)";
-const AUTOPLAY_MS = 3500;
+const AUTOPLAY_MS = 2000;
 const OPEN = 6; // độ rộng cánh đang mở so với cánh đóng (1)
 
 /** Hiện lần lượt từng lớp khi cánh mở (chỉ transform + opacity). */
