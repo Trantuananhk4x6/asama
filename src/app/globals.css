@@ -265,3 +265,6 @@ a:hover > .link-draw,
 @keyframes zalo-shake { 0%, 84%, 100% { transform: rotate(0); } 87% { transform: rotate(-13deg); } 90% { transform: rotate(11deg); } 93% { transform: rotate(-7deg); } 96% { transform: rotate(4deg); } }
 @keyframes zalo-tip { 0%, 34%, 100% { opacity: 0; transform: translateX(8px); } 4%, 30% { opacity: 1; transform: none; } }
 @media (max-width: 639px) { .zalo-tip { display: none; } }
+
+/* Dãy cánh cửa trang chủ */
+@keyframes door-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }

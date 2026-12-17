@@ -8,8 +8,15 @@ import type { Category } from "@/db/schema";
 
 const TONES = ["bg-signal text-white", "bg-hazard text-ink", "bg-paper text-ink", "bg-ink text-paper", "bg-signal text-white", "bg-hazard text-ink"];
 const EASE = "cubic-bezier(.77,0,.18,1)";
-const AUTOPLAY_MS = 3200;
+const AUTOPLAY_MS = 3500;
 const OPEN = 6; // độ rộng cánh đang mở so với cánh đóng (1)
+
+/** Hiện lần lượt từng lớp khi cánh mở (chỉ transform + opacity). */
+const rise = (on: boolean, delay: number, reduced: boolean) => ({
+  opacity: on ? 1 : 0,
+  transform: on ? "none" : "translateY(18px)",
+  transition: reduced ? "none" : `opacity 500ms ease ${on ? 320 + delay : 0}ms, transform 700ms ${EASE} ${on ? 320 + delay : 0}ms`,
+});
 
 const pad = (i: number) => String(i + 1).padStart(2, "0");
 
@@ -47,6 +54,7 @@ function Doors({ cats }: { cats: Category[] }) {
   const [visible, setVisible] = useState(false);
   const [reduced, setReduced] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const raf = useRef(0);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -93,7 +101,17 @@ function Doors({ cats }: { cats: Category[] }) {
             aria-current={on ? "true" : undefined}
             onPointerEnter={(e) => e.pointerType === "mouse" && hover(i)}
             onFocus={() => hover(i)}
-            className={`relative min-w-0 overflow-hidden rounded-[1.75rem] border-2 border-ink [contain:layout_paint] focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-ink ${TONES[i % TONES.length]}`}
+            onPointerMove={(e) => {
+              if (!on || e.pointerType !== "mouse") return;
+              const el = e.currentTarget, r = el.getBoundingClientRect(), x = e.clientX, y = e.clientY;
+              cancelAnimationFrame(raf.current);
+              raf.current = requestAnimationFrame(() => {
+                el.style.setProperty("--px", (((x - r.left) / r.width) * 2 - 1).toFixed(3));
+                el.style.setProperty("--py", (((y - r.top) / r.height) * 2 - 1).toFixed(3));
+              });
+            }}
+            onPointerLeave={(e) => { e.currentTarget.style.setProperty("--px", "0"); e.currentTarget.style.setProperty("--py", "0"); }}
+            className={`group/door relative min-w-0 overflow-hidden rounded-[1.75rem] border-2 border-ink [contain:layout_paint] focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-ink ${TONES[i % TONES.length]}`}
             style={{ boxShadow: on ? "7px 7px 0 0 #1b1a1c" : "none", transition: reduced ? "none" : `box-shadow 500ms ${EASE}` }}
           >
             {/* cánh đóng: số + tên dọc */}
@@ -110,20 +128,36 @@ function Doors({ cats }: { cats: Category[] }) {
             {/* cánh mở: nội dung có độ rộng cố định để không reflow khi cánh co giãn */}
             <div
               className="absolute left-0 top-0 flex h-full flex-col p-6"
-              style={{ width: innerW, marginLeft: "0.25rem", opacity: on ? 1 : 0, transform: on ? "none" : "translateX(-12px)", transition: reduced ? "none" : `opacity ${on ? 450 : 140}ms ease ${on ? 280 : 0}ms, transform 600ms ${EASE} ${on ? 200 : 0}ms`, pointerEvents: on ? "auto" : "none" }}
+              style={{ width: innerW, marginLeft: "0.25rem", opacity: on ? 1 : 0, transition: reduced ? "none" : `opacity ${on ? 450 : 140}ms ease ${on ? 260 : 0}ms`, pointerEvents: on ? "auto" : "none" }}
               aria-hidden={!on}
             >
-              <div className="flex items-start justify-between">
+              <div className="relative flex items-start justify-between" style={rise(on, 0, reduced)}>
                 <span className="display-xl text-[4rem] leading-none opacity-90">{pad(i)}</span>
-                <span className="grid h-11 w-11 place-items-center rounded-full border-2 border-current"><ArrowUpRight className="h-5 w-5" /></span>
+                <span className="grid h-11 w-11 place-items-center rounded-full border-2 border-current transition-transform duration-300 group-hover/door:rotate-45"><ArrowUpRight className="h-5 w-5" /></span>
               </div>
+
               {c.image && (
-                <div className="relative my-4 min-h-0 flex-1 overflow-hidden rounded-2xl bg-white">
-                  <Image src={c.image} alt={c.name} fill sizes="(min-width:1400px) 600px, 45vw" priority={i === 0} className="object-contain p-4" />
+                <div className="relative my-4 min-h-0 flex-1 overflow-hidden rounded-2xl bg-white shadow-[inset_0_0_0_2px_rgba(27,26,28,.9)]" style={rise(on, 90, reduced)}>
+                  {/* bóng đổ dưới mũ */}
+                  <div aria-hidden className="absolute bottom-[9%] left-1/2 h-[7%] w-[46%] -translate-x-1/2 rounded-[50%] bg-ink/15 blur-xl" style={{ opacity: on ? 1 : 0, transform: `translateX(-50%) scale(${on ? 1 : 0.5})`, transition: reduced ? "none" : `opacity 600ms ease 420ms, transform 700ms ${EASE} 420ms` }} />
+                  {/* mũ: bay vào, xoay nhẹ, nghiêng theo con trỏ */}
+                  <div className="absolute inset-0" style={{ transform: "translate3d(calc(var(--px,0) * 14px), calc(var(--py,0) * 8px), 0) rotate(calc(var(--px,0) * 2.2deg))", transition: "transform 260ms ease-out" }}>
+                    <div className="absolute inset-0" style={{ transform: on ? "none" : "scale(.82) translateY(26px) rotate(-6deg)", transition: reduced ? "none" : `transform 900ms ${EASE} ${on ? 300 : 0}ms` }}>
+                      <Image src={c.image} alt={c.name} fill sizes="(min-width:1400px) 600px, 45vw" priority={i === 0} className="object-contain p-5 mix-blend-multiply" />
+                    </div>
+                  </div>
                 </div>
               )}
-              <h3 className="display-xl text-[clamp(1.8rem,2.6vw,2.4rem)]">{c.shortName}</h3>
-              <p className="mt-2 line-clamp-2 text-[14px] leading-relaxed">{c.tldr}</p>
+
+              <h3 className="display-xl relative text-[clamp(1.8rem,2.6vw,2.4rem)]" style={rise(on, 200, reduced)}>{c.shortName}</h3>
+              <p className="relative mt-2 line-clamp-2 text-[14px] leading-relaxed" style={rise(on, 270, reduced)}>{c.tldr}</p>
+
+              {/* thanh thời gian tự chạy */}
+              <span aria-hidden className="absolute inset-x-6 bottom-3 h-1 overflow-hidden rounded-full bg-current/20">
+                {on && !reduced && (
+                  <span key={`p${i}-${paused}`} className="block h-full origin-left rounded-full bg-current" style={paused ? { transform: "scaleX(1)", opacity: 0.35 } : { animation: `door-progress ${AUTOPLAY_MS}ms linear forwards` }} />
+                )}
+              </span>
             </div>
           </Link>
         );
