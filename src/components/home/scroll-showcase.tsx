@@ -20,41 +20,13 @@ const rise = (on: boolean, delay: number, reduced: boolean) => ({
 
 const pad = (i: number) => String(i + 1).padStart(2, "0");
 
-/** Thẻ xếp lưới cho điện thoại / máy tính bảng. */
-function GridCard({ c, i }: { c: Category; i: number }) {
-  return (
-    <Link
-      href={`/mu-bao-hiem/${c.slug}`}
-      className={`group relative flex w-full flex-col overflow-hidden rounded-[1.75rem] border-2 border-ink p-5 shadow-[6px_6px_0_0_#1b1a1c] transition-[transform,box-shadow] duration-300 active:translate-y-0.5 sm:w-[calc(50%-12px)] sm:p-6 ${TONES[i % TONES.length]}`}
-    >
-      <div className="flex items-start justify-between">
-        <span className="display-xl text-[clamp(2.6rem,9vw,4rem)] leading-none opacity-90">{pad(i)}</span>
-        <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-current"><ArrowUpRight className="h-5 w-5" /></span>
-      </div>
-      {c.image && (
-        <div className="relative my-4 aspect-[4/3] overflow-hidden rounded-2xl bg-white">
-          <Image src={c.image} alt={c.name} fill sizes="(max-width:640px) 90vw, 45vw" className="object-contain p-3" />
-        </div>
-      )}
-      <h3 className="display-xl text-[clamp(1.6rem,6vw,2.2rem)]">{c.shortName}</h3>
-      <p className="mt-2 line-clamp-2 text-[14px] leading-relaxed">{c.tldr}</p>
-    </Link>
-  );
-}
-
-/**
- * Máy tính: dãy "cánh cửa" ngang. Tự đóng–mở lần lượt; rê chuột / focus vào cánh nào thì dừng và mở cánh đó, các cánh còn lại thu hẹp.
- * Hiệu năng: chỉ animate grid-template-columns; nội dung trong cánh có kích thước cố định (đo bằng cqw) nên không bị reflow;
- * mỗi cánh `contain: layout paint`; tự dừng khi ra khỏi màn hình, khi tab ẩn, hoặc khi người dùng bật giảm chuyển động.
- */
-function Doors({ cats }: { cats: Category[] }) {
-  const n = cats.length;
+/** Tự chạy lần lượt: dừng khi ra khỏi màn hình, khi tab ẩn, hoặc khi người dùng bật giảm chuyển động. */
+function usePlay(n: number) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
   const [reduced, setReduced] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
-  const raf = useRef(0);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -74,12 +46,103 @@ function Doors({ cats }: { cats: Category[] }) {
 
   useEffect(() => {
     if (paused || !visible || reduced || n < 2) return;
-    const tick = () => { if (!document.hidden) setActive((a) => (a + 1) % n); };
-    const id = window.setInterval(tick, AUTOPLAY_MS);
+    const id = window.setInterval(() => { if (!document.hidden) setActive((a) => (a + 1) % n); }, AUTOPLAY_MS);
     return () => window.clearInterval(id);
   }, [paused, visible, reduced, n]);
 
-  const hover = useCallback((i: number) => { setActive(i); setPaused(true); }, []);
+  return { active, setActive, paused, setPaused, reduced, rootRef };
+}
+
+/**
+ * Điện thoại / máy tính bảng: các cánh cửa xếp dọc, tự mở lần lượt.
+ * Chạm vào cánh đang đóng thì mở nó (và tạm dừng 4 giây); chạm lại cánh đang mở thì vào danh mục.
+ */
+function MobileDoors({ cats }: { cats: Category[] }) {
+  const n = cats.length;
+  const { active, setActive, paused, setPaused, reduced, rootRef } = usePlay(n);
+  const resume = useRef(0);
+  useEffect(() => () => window.clearTimeout(resume.current), []);
+  const rows = cats.map((_, i) => (i === active ? `${OPEN + 1}fr` : "1fr")).join(" ");
+
+  return (
+    <div
+      ref={rootRef}
+      className="mx-auto grid h-[44rem] max-w-2xl gap-2.5 lg:hidden"
+      style={{ gridTemplateRows: rows, transition: reduced ? "none" : `grid-template-rows 650ms ${EASE}` }}
+    >
+      {cats.map((c, i) => {
+        const on = i === active;
+        return (
+          <Link
+            key={c.slug}
+            href={`/mu-bao-hiem/${c.slug}`}
+            aria-label={`${c.name} — xem toàn bộ mẫu`}
+            aria-current={on ? "true" : undefined}
+            onClick={(e) => {
+              if (on) return;
+              e.preventDefault();
+              setActive(i);
+              setPaused(true);
+              window.clearTimeout(resume.current);
+              resume.current = window.setTimeout(() => setPaused(false), 4000);
+            }}
+            className={`relative min-h-0 overflow-hidden rounded-[1.4rem] border-2 border-ink [contain:layout_paint] ${TONES[i % TONES.length]}`}
+            style={{ boxShadow: on ? "5px 5px 0 0 #1b1a1c" : "none", transition: reduced ? "none" : `box-shadow 400ms ${EASE}` }}
+          >
+            {/* hàng đóng: số + tên + mũi tên */}
+            <div
+              className="absolute inset-x-0 top-0 flex h-full items-center gap-3 px-4"
+              style={{ opacity: on ? 0 : 1, transition: reduced ? "none" : `opacity ${on ? 120 : 350}ms ease ${on ? 0 : 250}ms` }}
+              aria-hidden={on}
+            >
+              <span className="display-xl text-[1.4rem] leading-none opacity-90">{pad(i)}</span>
+              <span className="display-xl flex-1 truncate text-[1.2rem]">{c.shortName}</span>
+              <ArrowUpRight className="h-5 w-5" />
+            </div>
+
+            {/* hàng mở: chiều cao cố định để không reflow khi co giãn */}
+            <div
+              className="absolute inset-x-0 top-0 flex h-[20.5rem] flex-col p-4"
+              style={{ opacity: on ? 1 : 0, transition: reduced ? "none" : `opacity ${on ? 380 : 120}ms ease ${on ? 220 : 0}ms`, pointerEvents: on ? "auto" : "none" }}
+              aria-hidden={!on}
+            >
+              <div className="flex items-center justify-between" style={rise(on, 0, reduced)}>
+                <span className="display-xl text-[2.4rem] leading-none opacity-90">{pad(i)}</span>
+                <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-current"><ArrowUpRight className="h-5 w-5" /></span>
+              </div>
+              {c.image && (
+                <div className="relative my-3 min-h-0 flex-1 overflow-hidden rounded-xl bg-white shadow-[inset_0_0_0_2px_rgba(27,26,28,.9)]" style={rise(on, 80, reduced)}>
+                  <div aria-hidden className="absolute bottom-[8%] left-1/2 h-[7%] w-[50%] -translate-x-1/2 rounded-[50%] bg-ink/15 blur-lg" />
+                  <div className="absolute inset-0" style={{ transform: on ? "none" : "scale(.8) translateY(20px) rotate(-6deg)", transition: reduced ? "none" : `transform 800ms ${EASE} ${on ? 260 : 0}ms` }}>
+                    <Image src={c.image} alt={c.name} fill sizes="(max-width:672px) 90vw, 600px" className="object-contain p-3 mix-blend-multiply" />
+                  </div>
+                </div>
+              )}
+              <h3 className="display-xl text-[1.6rem]" style={rise(on, 160, reduced)}>{c.shortName}</h3>
+              <p className="mt-1 line-clamp-2 text-[13px] leading-snug" style={rise(on, 220, reduced)}>{c.tldr}</p>
+              <span aria-hidden className="mt-3 block h-1 overflow-hidden rounded-full bg-current/20">
+                {on && !reduced && (
+                  <span key={`m${i}-${paused}`} className="block h-full origin-left rounded-full bg-current" style={paused ? { transform: "scaleX(1)", opacity: 0.35 } : { animation: `door-progress ${AUTOPLAY_MS}ms linear forwards` }} />
+                )}
+              </span>
+            </div>
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
+ * Máy tính: dãy "cánh cửa" ngang. Tự đóng–mở lần lượt; rê chuột / focus vào cánh nào thì dừng và mở cánh đó, các cánh còn lại thu hẹp.
+ * Hiệu năng: chỉ animate grid-template-columns; nội dung trong cánh có kích thước cố định (đo bằng cqw) nên không bị reflow;
+ * mỗi cánh `contain: layout paint`; tự dừng khi ra khỏi màn hình, khi tab ẩn, hoặc khi người dùng bật giảm chuyển động.
+ */
+function Doors({ cats }: { cats: Category[] }) {
+  const n = cats.length;
+  const { active, setActive, paused, setPaused, reduced, rootRef } = usePlay(n);
+  const raf = useRef(0);
+  const hover = useCallback((i: number) => { setActive(i); setPaused(true); }, [setActive, setPaused]);
   const cols = cats.map((_, i) => (i === active ? `${OPEN}fr` : "1fr")).join(" ");
   const innerW = `calc(${((OPEN / (OPEN + n - 1)) * 100).toFixed(3)}cqw - 3.25rem)`;
 
@@ -143,7 +206,7 @@ function Doors({ cats }: { cats: Category[] }) {
                   {/* mũ: bay vào, xoay nhẹ, nghiêng theo con trỏ */}
                   <div className="absolute inset-0" style={{ transform: "translate3d(calc(var(--px,0) * 14px), calc(var(--py,0) * 8px), 0) rotate(calc(var(--px,0) * 2.2deg))", transition: "transform 260ms ease-out" }}>
                     <div className="absolute inset-0" style={{ transform: on ? "none" : "scale(.82) translateY(26px) rotate(-6deg)", transition: reduced ? "none" : `transform 900ms ${EASE} ${on ? 300 : 0}ms` }}>
-                      <Image src={c.image} alt={c.name} fill sizes="(min-width:1400px) 600px, 45vw" priority={i === 0} className="object-contain p-5 mix-blend-multiply" />
+                      <Image src={c.image} alt={c.name} fill sizes="(min-width:1400px) 600px, 45vw" className="object-contain p-5 mix-blend-multiply" />
                     </div>
                   </div>
                 </div>
@@ -173,13 +236,11 @@ export function ScrollShowcase({ categories }: { categories: Category[] }) {
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 id="chon-kieu" className="display-xl text-[clamp(2.6rem,6vw,5.5rem)]">Chọn kiểu mũ<br /><span className="text-signal">hợp với bạn</span></h2>
-          <p className="max-w-xs text-[15px] leading-relaxed text-zinc-700">Rê chuột vào từng cánh để mở ra, bấm để xem toàn bộ mẫu của dòng mũ đó.</p>
+          <p className="max-w-xs text-[15px] leading-relaxed text-zinc-700">Các cánh tự mở lần lượt. Rê chuột (hoặc chạm) vào cánh nào để dừng và mở cánh đó, bấm để xem toàn bộ mẫu.</p>
         </div>
         <div className="mt-10">
           <Doors cats={cats} />
-          <div className="flex flex-wrap justify-center gap-6 lg:hidden">
-            {cats.map((c, i) => <GridCard key={c.slug} c={c} i={i} />)}
-          </div>
+          <MobileDoors cats={cats} />
         </div>
       </div>
     </section>

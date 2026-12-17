@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
-import { ArrowUpRight, BookOpen, ChevronLeft, ChevronRight, Gift, Glasses, HardHat, Baby, Printer, Bike, Shield } from "lucide-react";
+import { ArrowUpRight, BookOpen, ChevronLeft, ChevronRight, Gift, Glasses, HardHat, Baby, Printer, ShieldCheck, Shield } from "lucide-react";
 
 type Slide = { img: string; tag: string; title: string; sub: string; href: string; cta: string; pos?: string };
 
@@ -30,7 +30,7 @@ export function BannerCarousel() {
   useEffect(() => {
     // Người dùng bật giảm chuyển động: không tự chuyển banner.
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => go(1), 5500);
+    const t = setInterval(() => go(1), 1500);
     return () => clearInterval(t);
   }, [paused, go]);
 
@@ -54,11 +54,11 @@ export function BannerCarousel() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="grid min-h-[440px] sm:min-h-[380px] sm:grid-cols-[1.05fr_1fr] lg:min-h-[420px]"
             >
               <div className="relative order-first aspect-[16/9] overflow-hidden sm:order-last sm:aspect-auto">
-                <motion.div className="absolute inset-0" initial={{ scale: 1 }} animate={{ scale: 1.06 }} transition={{ duration: 7, ease: "linear" }}><Image src={s.img} alt={s.title.replace(/\n/g, " ")} fill priority={i === 0} sizes="(max-width:640px) 92vw, (max-width:1024px) 46vw, 31vw" className="object-cover object-right" /></motion.div>
+                <motion.div className="absolute inset-0" initial={{ scale: 1 }} animate={{ scale: 1.06 }} transition={{ duration: 1.8, ease: "linear" }}><Image src={s.img} alt={s.title.replace(/\n/g, " ")} fill priority={i === 0} sizes="(max-width:640px) 92vw, (max-width:1024px) 46vw, 31vw" className="object-cover object-right" /></motion.div>
               </div>
               <div className="flex flex-col justify-center gap-3 px-6 pb-16 pt-6 sm:py-10 sm:pl-10 sm:pr-6 lg:pl-12">
                 <span className="text-[14px] font-semibold text-red-700">{s.tag}</span>
@@ -107,28 +107,74 @@ export function BannerCarousel() {
 }
 
 const QUICK = [
-  { l: "Fullface", href: "/mu-bao-hiem/fullface", Icon: Bike },
-  { l: "Nửa đầu 1/2", href: "/mu-bao-hiem/nua-dau", Icon: HardHat },
-  { l: "3/4 đầu", href: "/mu-bao-hiem/ba-phan-tu", Icon: Shield },
-  { l: "Kính âm", href: "/mu-bao-hiem/kinh-am", Icon: Glasses },
-  { l: "Trẻ em", href: "/mu-bao-hiem/tre-em", Icon: Baby },
-  { l: "Quà tặng", href: "/lien-he", Icon: Gift },
-  { l: "Cách đặt in", href: "/#in-theo-yeu-cau", Icon: Printer },
-  { l: "Cẩm nang", href: "/blog", Icon: BookOpen },
+  { l: "Fullface", sub: "Kín cả đầu", href: "/mu-bao-hiem/fullface", Icon: ShieldCheck, tone: "bg-ink text-paper" },
+  { l: "Nửa đầu 1/2", sub: "Gọn, thoáng", href: "/mu-bao-hiem/nua-dau", Icon: HardHat, tone: "bg-hazard text-ink" },
+  { l: "3/4 đầu", sub: "Che tai, gáy", href: "/mu-bao-hiem/ba-phan-tu", Icon: Shield, tone: "bg-signal text-white" },
+  { l: "Kính âm", sub: "Kính trong vỏ", href: "/mu-bao-hiem/kinh-am", Icon: Glasses, tone: "bg-ink text-paper" },
+  { l: "Trẻ em", sub: "Nhỏ gọn, nhẹ", href: "/mu-bao-hiem/tre-em", Icon: Baby, tone: "bg-hazard text-ink" },
+  { l: "Quà tặng", sub: "Kèm hộp quà", href: "/lien-he", Icon: Gift, tone: "bg-signal text-white" },
+  { l: "Cách đặt in", sub: "Theo yêu cầu", href: "/#in-theo-yeu-cau", Icon: Printer, tone: "bg-ink text-paper" },
+  { l: "Cẩm nang", sub: "Mẹo chọn mũ", href: "/blog", Icon: BookOpen, tone: "bg-hazard text-ink" },
 ];
 
+/** Hàng menu nhanh: ô màu + icon, tự sáng lần lượt mỗi 1,5 giây (dừng khi rê chuột / chạm; tự cuộn theo trên điện thoại). */
 export function QuickLinks() {
+  const [on, setOn] = useState(0);
+  const [hold, setHold] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const wrap = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (hold || !visible || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => { if (!document.hidden) setOn((v) => (v + 1) % QUICK.length); }, 1500);
+    return () => clearInterval(t);
+  }, [hold, visible]);
+
+  // điện thoại: cuộn ngang (chỉ trong khung, không kéo cả trang) để ô đang sáng luôn nằm giữa
+  useEffect(() => {
+    const el = wrap.current;
+    const li = el?.children[on] as HTMLElement | undefined;
+    if (!el || !li || el.scrollWidth <= el.clientWidth + 2) return;
+    el.scrollTo({ left: li.offsetLeft - (el.clientWidth - li.clientWidth) / 2, behavior: "smooth" });
+  }, [on]);
+
   return (
     <section className="px-4 py-6 sm:px-8" aria-label="Danh mục nhanh">
-      <ul className="mx-auto flex max-w-[1400px] snap-x gap-2.5 overflow-x-auto pb-2 [scrollbar-width:none] lg:grid lg:grid-cols-8 lg:overflow-visible">
-        {QUICK.map((q) => (
-          <li key={q.l} className="shrink-0 snap-start">
-            <Link href={q.href} className="group flex h-full min-h-11 w-[104px] flex-col items-center gap-2 rounded-2xl border border-zinc-200 bg-white px-3 py-4 text-center text-[13px] font-semibold transition-colors hover:border-ink lg:w-auto">
-              <q.Icon className="h-7 w-7 text-zinc-700 transition-colors group-hover:text-signal" strokeWidth={1.6} aria-hidden />
-              {q.l}
-            </Link>
-          </li>
-        ))}
+      <ul
+        ref={wrap}
+        className="mx-auto flex max-w-[1400px] snap-x gap-3 overflow-x-auto px-1 pb-3 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-8 lg:overflow-visible"
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHold(true)}
+        onPointerLeave={() => setHold(false)}
+        onTouchStart={() => setHold(true)}
+        onTouchEnd={() => setTimeout(() => setHold(false), 3000)}
+      >
+        {QUICK.map((q, n) => {
+          const active = n === on;
+          return (
+            <li key={q.l} className="shrink-0 snap-center">
+              <Link
+                href={q.href}
+                onPointerEnter={(e) => e.pointerType === "mouse" && setOn(n)}
+                onFocus={() => setOn(n)}
+                className={`group flex h-full min-h-11 w-[116px] flex-col items-center gap-2.5 rounded-2xl border-2 px-3 pb-3.5 pt-4 text-center transition-[transform,box-shadow,background-color,border-color] duration-300 lg:w-auto ${active ? "-translate-y-1 border-ink bg-white shadow-[4px_4px_0_0_#1b1a1c]" : "border-zinc-200 bg-white"}`}
+              >
+                <span className={`grid h-12 w-12 place-items-center rounded-full transition-transform duration-500 ${q.tone} ${active ? "scale-110 -rotate-6" : ""}`}>
+                  <q.Icon className="h-6 w-6" strokeWidth={1.9} aria-hidden />
+                </span>
+                <span className="text-[14px] font-bold leading-tight">{q.l}</span>
+                <span className="-mt-1 text-[12px] font-medium text-zinc-500">{q.sub}</span>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
