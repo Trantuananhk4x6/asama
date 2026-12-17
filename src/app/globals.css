@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+/*
+  ASAMA — "Xưởng" design language
+  Giấy kraft ấm + mực đen + đỏ cam an toàn (vermilion). Đường kẻ cứng, đổ bóng cứng,
+  tem/stamp, chữ khổng lồ. Ghi đè thang màu zinc/red/white của Tailwind để toàn bộ
+  trang con (PDP, blog, admin…) tự động thừa hưởng bảng màu mới.
+*/
+@theme {
+  --color-white: #fffdfb;
+
+  --color-zinc-50: #faf7f4;
+  --color-zinc-100: #faf8f5;
+  --color-zinc-200: #e0d8ce;
+  --color-zinc-300: #c2b8aa;
+  --color-zinc-400: #8f867b;
+  --color-zinc-500: #6a6259;
+  --color-zinc-600: #4f4841;
+  --color-zinc-700: #38342f;
+  --color-zinc-800: #262321;
+  --color-zinc-900: #1b1a1a;
+  --color-zinc-950: #1b1a1c;
+
+  --color-red-50: #fff0ec;
+  --color-red-100: #ffddd4;
+  --color-red-400: #ef5a5f;
+  --color-red-500: #e8383d;
+  --color-red-600: #d9262c;
+  --color-red-700: #b91c22;
+
+  --color-paper: #faf8f5;
+  --color-paper-deep: #ebe5dd;
+  --color-ink: #1b1a1c;
+  --color-signal: #d9262c;
+  --color-hazard: #ffc933;
+}
+
+@theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display), var(--font-body), ui-sans-serif, sans-serif;
+  --color-brand-red: #d9262c;
+  --color-brand-dark: #1b1a1c;
+}
+
+@layer base {
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  html {
+    scroll-padding-top: 88px;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-signal);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+}
+
+/* Chữ display: Archivo — trục độ rộng (wdth 62–125). Tiêu đề thường hơi hẹp, cỡ khổng lồ siêu hẹp. */
+.font-display {
+  font-family: var(--font-display);
+  font-stretch: 88%;
+  letter-spacing: -0.015em;
+  text-transform: none;
+  font-weight: 700;
+}
+.display-xl {
+  font-family: var(--font-display);
+  font-stretch: 62%;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  /* chữ hoa có dấu chồng (Ể, Ồ, Ẩ) cần khoảng trên, thấp hơn sẽ đè dòng trước */
+  line-height: 1.1;
+}
+.display-wide {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.font-display.uc,
+.stamp-text {
+  text-transform: uppercase;
+}
+
+/* Đổ bóng mềm (thay bóng cứng kiểu tem in cũ, vẫn giữ tên lớp cho các khối đang dùng) */
+.shadow-hard {
+  box-shadow: 0 24px 48px -28px rgba(27, 26, 28, 0.45);
+}
+.shadow-hard-sm {
+  box-shadow: 0 10px 24px -16px rgba(27, 26, 28, 0.45);
+}
+
+/* Khối còn viền mực 2px (chủ yếu ở phần khác của trang): chuyển về viền mảnh, bo mềm như thẻ mới. */
+:is(div, article, figure, aside, section, table, details, form).border-2.border-ink {
+  border-width: 1px;
+  border-color: var(--color-zinc-200);
+}
+.border-2.border-ink:where(:not(.rounded-full, .rounded-none)) {
+  border-radius: 1.15rem;
+}
+:is(div, article, figure, aside, section, table).border-2.border-ink:where(:not(.rounded-full, .rounded-none)) {
+  overflow: clip;
+}
+a.border-2.border-ink.shadow-hard-sm:where(:not(.rounded-full, .rounded-none)),
+button.border-2.border-ink.shadow-hard-sm:where(:not(.rounded-full, .rounded-none)) {
+  border-radius: 999px;
+}
+
+/* Hiện dần khi cuộn tới, chỉ bằng CSS; không hỗ trợ hoặc giảm chuyển động thì hiện ngay. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry calc(0% + var(--reveal-shift, 0px)) entry calc(35% + var(--reveal-shift, 0px));
+    }
+  }
+}
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Gạch chân vẽ từ trái sang phải khi hover */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.link-draw:hover,
+a:hover > .link-draw,
+.group:hover .link-draw {
+  background-size: 100% 2px;
+}
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marquee-rev {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.07) rotate(-1deg); }
+  65% { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+.btn-pop:hover {
+  animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.animate-marquee-rev {
+  display: flex;
+  width: max-content;
+  animation: marquee-rev 46s linear infinite;
+}
+.animate-marquee:hover,
+.animate-marquee-rev:hover {
+  animation-play-state: paused;
+}
+.animate-spin-slow {
+  animation: spin-slow 22s linear infinite;
+}
+.animate-shimmer {
+  animation: shimmer 2.6s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-rev,
+  .animate-spin-slow,
+  .animate-shimmer,
+  .btn-pop:hover {
+    animation: none;
+  }
+}
+
+
+
+/* Mô tả sản phẩm (RichText): dấu tích và đường kẻ theo kiểu mới. */
+.pdp-rich .bg-hazard {
+  background: var(--color-red-50);
+  border: 0;
+  border-radius: 999px;
+  color: var(--color-red-700);
+}
+.pdp-rich .border-t-2 {
+  border-top-width: 1px;
+  border-color: var(--color-zinc-200);
+}
+
+/* Nút Zalo nổi: quầng sáng lan, viền cầu vồng xanh xoay, vệt bóng lướt, lắc nhẹ gọi chú ý */
+.zalo-fab { position: relative; display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 999px; transition: transform .3s cubic-bezier(.22,1,.36,1); }
+.zalo-fab:hover, .zalo-fab:focus-visible { transform: scale(1.1); }
+.zalo-ring { position: absolute; inset: 0; border-radius: inherit; background: conic-gradient(#7dfcff, #0068ff, #8b5cf6, #ff7ad9, #ffd166, #7dfcff); box-shadow: 0 0 22px rgba(0,104,255,.65), 0 10px 26px rgba(0,60,180,.35); }
+.zalo-core { position: relative; display: grid; place-items: center; width: calc(100% - 6px); height: calc(100% - 6px); overflow: hidden; border-radius: inherit; background: radial-gradient(circle at 30% 22%, #5fc4ff, #0068ff 52%, #0040c9); color: #fff; font-size: 15px; font-weight: 800; text-shadow: 0 1px 6px rgba(0,30,110,.6); }
+.zalo-core::after { content: ""; position: absolute; inset: -40% auto -40% -70%; width: 45%; transform: rotate(22deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent); }
+.zalo-wave { position: absolute; inset: 0; border-radius: inherit; border: 2px solid #38a8ff; opacity: 0; pointer-events: none; }
+.zalo-dot { position: absolute; top: 2px; right: 2px; width: 12px; height: 12px; border-radius: 999px; background: #ffd166; border: 2px solid #fff; box-shadow: 0 0 10px #ffd166; }
+.zalo-tip { position: absolute; right: calc(100% + .75rem); white-space: nowrap; border-radius: 999px; background: linear-gradient(100deg, #0050d8, #0095ff); padding: .45rem .85rem; font-size: 13px; font-weight: 700; color: #fff; box-shadow: 0 8px 20px rgba(0,104,255,.35); opacity: 0; transform: translateX(8px); pointer-events: none; transition: opacity .25s, transform .25s; }
+.zalo-fab:hover .zalo-tip, .zalo-fab:focus-visible .zalo-tip { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .zalo-ring { animation: zalo-spin 3.2s linear infinite; }
+  .zalo-core::after { animation: zalo-shine 2.8s ease-in-out infinite; }
+  .zalo-wave { animation: zalo-wave 2.4s ease-out infinite; }
+  .zalo-wave-late { animation-delay: 1.2s; }
+  .zalo-core { animation: zalo-shake 5s ease-in-out infinite; }
+  .zalo-tip { animation: zalo-tip 12s ease 2s 3; }
+}
+@keyframes zalo-spin { to { transform: rotate(1turn); } }
+@keyframes zalo-shine { 0%, 45% { left: -70%; } 80%, 100% { left: 140%; } }
+@keyframes zalo-wave { from { transform: scale(1); opacity: .85; } to { transform: scale(1.75); opacity: 0; } }
+@keyframes zalo-shake { 0%, 84%, 100% { transform: rotate(0); } 87% { transform: rotate(-13deg); } 90% { transform: rotate(11deg); } 93% { transform: rotate(-7deg); } 96% { transform: rotate(4deg); } }
+@keyframes zalo-tip { 0%, 34%, 100% { opacity: 0; transform: translateX(8px); } 4%, 30% { opacity: 1; transform: none; } }
+@media (max-width: 639px) { .zalo-tip { display: none; } }
