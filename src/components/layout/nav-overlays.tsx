@@ -25,14 +25,14 @@ export function MegaMenu({ open, onClose }: { open: boolean; onClose: () => void
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-x-0 top-full -z-10 hidden h-screen bg-ink/40 lg:block"
+            className="absolute inset-x-0 top-full -z-10 hidden h-screen bg-ink/40 min-[1360px]:block"
           />
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-x-0 top-full hidden border-b-2 border-ink bg-paper lg:block"
+            className="absolute inset-x-0 top-full hidden border-b-2 border-ink bg-paper min-[1360px]:block"
           >
             <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-10 px-8 py-10">
               <ul className="col-span-5 border-t-2 border-ink">
@@ -113,7 +113,7 @@ export function MobileMenu({ open, onClose, wishCount, tel, telLabel }: { open: 
           animate={{ x: 0 }}
           exit={{ x: "100%" }}
           transition={{ duration: 0.38, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-50 flex flex-col bg-ink text-paper lg:hidden"
+          className="fixed inset-0 z-50 flex flex-col bg-ink text-paper min-[1360px]:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Menu"

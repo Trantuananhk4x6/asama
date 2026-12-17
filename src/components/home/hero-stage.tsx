@@ -81,7 +81,7 @@ export function Callouts({ spots, at }: { spots: Spot[]; at: number }) {
         const left = s.side === "left";
         const delay = at + i * 0.16;
         return (
-          <div key={s.text} className="absolute" style={{ left: `${s.x}%`, top: `${s.y}%` }}>
+          <div key={s.text} className="absolute hidden xl:block" style={{ left: `${s.x}%`, top: `${s.y}%` }}>
             <motion.span className="absolute -left-[7px] -top-[7px] h-3.5 w-3.5 rounded-full border-2 border-(--stage) bg-(--fg)" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 420, damping: 16, delay }} />
             <div className={`absolute top-0 flex -translate-y-1/2 items-center ${left ? "right-2 flex-row-reverse" : "left-2"}`}>
               <motion.span className={`h-0.5 w-9 bg-(--fg) xl:w-12 ${left ? "origin-right" : "origin-left"}`} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.28, delay: delay + 0.1 }} />

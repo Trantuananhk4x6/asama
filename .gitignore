@@ -6,3 +6,4 @@ local.db
 next-env.d.ts
 .DS_Store
 public/images/products/*/meta.json
+.vercel

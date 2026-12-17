@@ -22,9 +22,11 @@ export function CollectionShelves({ categories, products, counts }: { categories
               <h3 className="font-display relative z-10 text-[30px] font-semibold leading-tight">{t.label}</h3>
               <p className="relative z-10 mt-1 text-[15px]">{counts[slug]} mẫu</p>
               <span className="relative z-10 mt-auto inline-flex w-fit items-center gap-1.5 rounded-full border border-current px-4 py-2 text-[14px] font-bold">Xem tất cả <ArrowUpRight className="h-4 w-4" /></span>
-              <Image src={t.img} alt="" width={360} height={360} className="pointer-events-none absolute -right-4 bottom-8 h-auto w-[170px] drop-shadow-[0_14px_14px_rgba(0,0,0,.35)] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 lg:bottom-16 lg:w-[250px]" />
-            </Link>
-            <ul className="flex snap-x gap-3 overflow-x-auto pb-3 sm:gap-4">
+              <div className="pointer-events-none absolute inset-x-0 top-[34%] bottom-[22%] z-0 flex items-center justify-center lg:top-[26%] lg:bottom-[20%]">
+                <Image src={t.img} alt="" width={360} height={360} className="h-full w-auto max-w-[78%] object-contain drop-shadow-[0_14px_14px_rgba(0,0,0,.35)] transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105" />
+              </div>
+              </Link>
+            <ul className="flex snap-x gap-3 overflow-x-auto pb-3 sm:gap-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {items.map((p) => (
                 <li key={p.slug} className="w-[46vw] shrink-0 snap-start sm:w-[240px]"><ProductCard product={p} /></li>
               ))}

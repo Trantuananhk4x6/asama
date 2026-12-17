@@ -149,7 +149,7 @@ export function Navbar() {
             <BrandLogo />
           </IntentLink>
 
-          <nav aria-label="Điều hướng chính" className="hidden h-full items-stretch justify-center lg:flex">
+          <nav aria-label="Điều hướng chính" className="hidden h-full items-stretch justify-center min-[1360px]:flex">
             <button
               type="button"
               aria-expanded={mega}
@@ -226,7 +226,7 @@ export function Navbar() {
               type="button"
               onClick={() => setMobile(true)}
               aria-label="Mở menu"
-              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border-2 border-ink lg:hidden"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border-2 border-ink min-[1360px]:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
