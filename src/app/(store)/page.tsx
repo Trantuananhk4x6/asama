@@ -43,7 +43,7 @@ export default async function HomePage() {
     },
     {
       q: "Shop có giao mũ toàn quốc không?",
-      a: "Có. Xưởng giao mũ toàn quốc. Bạn chọn mẫu trên website rồi gửi giỏ hàng, hoặc gọi 0782.088.333 và nhắn Zalo. Thời gian và phí giao đến nơi bạn ở được xác nhận khi đặt hàng.",
+      a: "Có. Xưởng giao mũ toàn quốc. Bạn chọn mẫu trên website rồi bấm Yêu cầu báo giá, hoặc gọi 0782.088.333 và nhắn Zalo. Thời gian và phí giao đến nơi bạn ở được xác nhận khi đặt hàng.",
     },
     {
       q: "Doanh nghiệp, trường học đặt số lượng lớn có được không?",
@@ -51,7 +51,7 @@ export default async function HomePage() {
     },
     {
       q: "Mũ bán ở đây do ai sản xuất?",
-      a: "Mũ được sản xuất tại xưởng ở Xuân Thới Sơn, Hóc Môn, TP.HCM, đạt QCVN 2:2021/BKHCN. Tư vấn và đơn hàng được xử lý trực tiếp qua hotline 0782.088.333 và Zalo.",
+      a: "Mũ được sản xuất tại xưởng tại Vinhomes Grand Park, phường Long Bình, TP.HCM, đạt QCVN 2:2021/BKHCN. Tư vấn và đơn hàng được xử lý trực tiếp qua hotline 0782.088.333 và Zalo.",
     },
   ];
 

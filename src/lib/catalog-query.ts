@@ -98,7 +98,7 @@ const visorKnown = (p: Product) => p.categorySlug === "nua-dau" || p.categorySlu
 
 export function matchQuery(p: Product, q: string, catName = ""): boolean {
   const hay = fold(`${p.name} ${p.sku} ${catName}`);
-  // "nón" và "mũ" là một: tên sản phẩm ghi "Mũ", khách hay gõ "nón"
+  // "mũ" và "mũ" là một: tên sản phẩm ghi "Mũ", khách hay gõ "mũ"
   return fold(q).split(/\s+/).filter(Boolean).every((t) => hay.includes(t === "non" ? "mu" : t));
 }
 

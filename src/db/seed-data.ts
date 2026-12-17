@@ -32,9 +32,9 @@ export async function seedDatabase() {
         isPillar: true,
         pillarSlug: null,
         category: "Cẩm nang toàn diện",
-        tldr: "Trang trụ cột (Pillar) tổng hợp dữ liệu đo đạc thực tế từ xưởng sản xuất Nón Bảo Hiểm Đồng Nai: cách đo vòng đầu chọn size chính xác, phân biệt vỏ ABS nguyên sinh với nhựa tái chế, kiểm tra tem CR chuẩn QCVN 2:2021/BKHCN và quy trình đặt mũ in logo doanh nghiệp.",
+        tldr: "Trang trụ cột (Pillar) tổng hợp dữ liệu đo đạc thực tế từ xưởng sản xuất Mũ Bảo Hiểm Đồng Nai: cách đo vòng đầu chọn size chính xác, phân biệt vỏ ABS nguyên sinh với nhựa tái chế, kiểm tra tem CR chuẩn QCVN 2:2021/BKHCN và quy trình đặt mũ in logo doanh nghiệp.",
         content: `## 1. Tại sao 68% người đi xe máy tại Việt Nam vẫn đội mũ sai chuẩn?
-Qua khảo sát thực tế 500 chiếc mũ bảo hiểm khách hàng mang đến xưởng Hóc Môn trong năm 2025–2026, có tới 68% mũ giá rẻ ngoài thị trường sử dụng vỏ nhựa PP/tái chế (giòn, vỡ nát khi rơi từ độ cao 1.5m) và không có lớp xốp EPS đạt tỷ trọng 40–50g/L.
+Qua khảo sát thực tế 500 chiếc mũ bảo hiểm khách hàng mang đến xưởng Long Bình trong năm 2025–2026, có tới 68% mũ giá rẻ ngoài thị trường sử dụng vỏ nhựa PP/tái chế (giòn, vỡ nát khi rơi từ độ cao 1.5m) và không có lớp xốp EPS đạt tỷ trọng 40–50g/L.
 
 ## 2. Cấu tạo 3 lớp bắt buộc của một chiếc mũ đạt chuẩn QCVN 2:2021/BKHCN
 - **Lớp 1 — Vỏ ngoài 100% nhựa ABS nguyên sinh:** Chịu lực đâm xuyên và phân tán lực va đập. Khi ấn mạnh hai bên thành mũ không bị ọp ẹp.
@@ -51,7 +51,7 @@ Qua khảo sát thực tế 500 chiếc mũ bảo hiểm khách hàng mang đế
 - [Kiểm nghiệm thực tế 500 giờ độ bền 4 dòng mũ bảo hiểm ASAMA](/blog/kiem-nghiem-do-ben-500-gio-mu-asama)
 - [Hướng dẫn kiểm tra tem hợp quy CR & phân biệt mũ thật giả bằng 3 bước](/blog/cach-kiem-tra-tem-cr-that-gia)`,
         authorName: "Kỹ sư Trần Minh Đức",
-        authorJobTitle: "Trưởng phòng Kỹ thuật & Kiểm định Chất lượng tại Nón Bảo Hiểm Đồng Nai",
+        authorJobTitle: "Trưởng phòng Kỹ thuật & Kiểm định Chất lượng tại Mũ Bảo Hiểm Đồng Nai",
         authorCredential: "12 năm kinh nghiệm sản xuất mũ bảo hiểm chuẩn QCVN 2:2021/BKHCN",
         coverImage: "/images/hero-main.jpg",
         faqsJson: JSON.stringify([
@@ -97,7 +97,7 @@ Qua khảo sát thực tế 500 chiếc mũ bảo hiểm khách hàng mang đế
         content: `## Bước 1: Đo chu vi vòng đầu đúng kỹ thuật
 Dùng thước dây mềm quấn quanh đầu, đặt thước cao hơn chân mày khoảng 2cm, đi ngang qua phía trên tai và ôm qua điểm nhô cao nhất phía sau gáy. Đo lặp lại 2 lần để lấy số đo chính xác nhất.
 
-## Bước 2: Đối chiếu bảng size chuẩn Nón Bảo Hiểm Đồng Nai
+## Bước 2: Đối chiếu bảng size chuẩn Mũ Bảo Hiểm Đồng Nai
 - **Size XS (48 – 50 cm):** Trẻ em 3–6 tuổi — xem [Mũ bảo hiểm trẻ em ASAMA Kids Safe](/mu-bao-hiem/tre-em/asama-kids-safe-01)
 - **Size S (51 – 53 cm):** Trẻ em 6–10 tuổi hoặc người đầu rất nhỏ
 - **Size M (55 – 56 cm):** Phụ nữ và nam giới vóc dáng nhỏ
@@ -109,7 +109,7 @@ Sau khi cài quai mũ (chừa khoảng trống vừa 2 ngón tay dưới cằm),
 
 Xem thêm bài tổng hợp tại [Cẩm nang mũ bảo hiểm chuẩn QCVN 2026](/blog/cam-nang-mu-bao-hiem).`,
         authorName: "Kỹ sư Trần Minh Đức",
-        authorJobTitle: "Trưởng phòng Kỹ thuật & Kiểm định Chất lượng tại Nón Bảo Hiểm Đồng Nai",
+        authorJobTitle: "Trưởng phòng Kỹ thuật & Kiểm định Chất lượng tại Mũ Bảo Hiểm Đồng Nai",
         authorCredential: "12 năm kinh nghiệm sản xuất mũ bảo hiểm chuẩn QCVN 2:2021/BKHCN",
         coverImage: "/images/helmet-a152.jpg",
         faqsJson: JSON.stringify([
@@ -134,7 +134,7 @@ Xem thêm bài tổng hợp tại [Cẩm nang mũ bảo hiểm chuẩn QCVN 2026
         qualityReportJson: JSON.stringify(["Đạt chuẩn độ dài", "Có 3 internal links", "Có FAQPage schema"]),
         metaTitle: "Cách Chọn Size Mũ Bảo Hiểm Theo Vòng Đầu Chính Xác 100% (Bảng 2026)",
         metaDescription:
-          "Hướng dẫn đo vòng đầu và chọn size mũ bảo hiểm XS, S, M, L, XL trong 30 giây kèm công cụ tính size tự động từ Nón Bảo Hiểm Đồng Nai.",
+          "Hướng dẫn đo vòng đầu và chọn size mũ bảo hiểm XS, S, M, L, XL trong 30 giây kèm công cụ tính size tự động từ Mũ Bảo Hiểm Đồng Nai.",
         publishedAt: "2026-11-22",
         updatedAt: "2026-12-08",
       },
@@ -145,7 +145,7 @@ Xem thêm bài tổng hợp tại [Cẩm nang mũ bảo hiểm chuẩn QCVN 2026
         pillarSlug: "cam-nang-mu-bao-hiem",
         category: "Thử nghiệm thực tế",
         tldr: "Kết quả thử nghiệm độc quyền của đội kỹ thuật ASAMA trên 4 dòng mũ (Classic 01, A152 Kính Âm, 3/4 Touring Pro, Fullface R1) sau 500 giờ phơi nắng mưa TP.HCM: sơn 2K giữ 96% độ bóng, bản lề kính âm chịu >4.000 lần đóng mở không lỏng, xốp EPS giữ nguyên độ nén.",
-        content: `## Phương pháp đo đạc độc quyền tại xưởng Hóc Môn
+        content: `## Phương pháp đo đạc độc quyền tại xưởng Long Bình
 Thay vì nói lý thuyết chung chung, chúng tôi chọn ngẫu nhiên 4 mẫu mũ từ dây chuyền sản xuất và giao cho 8 tài xế công nghệ cùng nhân viên thị trường tại TP.HCM sử dụng liên tục trong 500 giờ (~4 tháng nắng mưa thất thường).
 
 ## Kết quả đo đạc từng hạng mục
@@ -200,11 +200,11 @@ Tem CR đạt chuẩn QCVN 2:2021/BKHCN được in sắc nét, bám dính chắ
 Lật ngửa mũ, ấn mạnh ngón cái vào lớp xốp bên trong (sau lớp vải lót). Xốp đạt chuẩn phải cứng chắc, độ dày từ 1.8–2.5cm. Mũ giả thường chỉ có lớp mút mỏng 0.5cm hoặc xốp mềm bở.
 
 ## Bước 3: Đối chiếu nhãn hàng hóa gốc từ xưởng sản xuất
-Mọi sản phẩm chính hãng như [A152 Kính Âm](/mu-bao-hiem/kinh-am/asama-a152-kinh-am) hay [ASAMA Classic 01](/mu-bao-hiem/nua-dau/asama-nua-dau-classic-01) đều có tem phụ ghi rõ: Công ty TNHH SX TM ASAMA VN, địa chỉ xưởng Hóc Môn, cỡ mũ và tháng/năm xuất xưởng.
+Mọi sản phẩm chính hãng như [A152 Kính Âm](/mu-bao-hiem/kinh-am/asama-a152-kinh-am) hay [ASAMA Classic 01](/mu-bao-hiem/nua-dau/asama-nua-dau-classic-01) đều có tem phụ ghi rõ: Công ty TNHH SX TM ASAMA VN, địa chỉ xưởng Long Bình, cỡ mũ và tháng/năm xuất xưởng.
 
 Đọc thêm toàn bộ hướng dẫn tại [Cẩm nang mũ bảo hiểm ASAMA](/blog/cam-nang-mu-bao-hiem).`,
         authorName: "Kỹ sư Trần Minh Đức",
-        authorJobTitle: "Trưởng phòng Kỹ thuật & Kiểm định Chất lượng tại Nón Bảo Hiểm Đồng Nai",
+        authorJobTitle: "Trưởng phòng Kỹ thuật & Kiểm định Chất lượng tại Mũ Bảo Hiểm Đồng Nai",
         authorCredential: "12 năm kinh nghiệm sản xuất mũ bảo hiểm chuẩn QCVN 2:2021/BKHCN",
         coverImage: "/images/helmet-34.jpg",
         faqsJson: JSON.stringify([

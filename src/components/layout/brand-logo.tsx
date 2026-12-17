@@ -12,7 +12,7 @@ export function BrandLogo({ dark = false, className = "" }: { dark?: boolean; cl
       </svg>
       <span className="flex flex-col leading-none">
         <span className="font-display text-[15px] font-bold uppercase tracking-[0.04em]" style={{ color: ink }}>
-          Nón bảo hiểm
+          Mũ bảo hiểm
         </span>
         <span className="font-display mt-1 text-[22px] font-extrabold uppercase leading-none tracking-[0.02em] text-[#d9262c]">
           Đồng Nai

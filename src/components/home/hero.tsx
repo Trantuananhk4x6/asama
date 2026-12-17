@@ -103,7 +103,7 @@ export function Hero() {
 
       <div className="mx-auto grid max-w-[1400px] px-4 pb-8 pt-7 sm:px-8 lg:min-h-[min(calc(100svh-100px),820px)] lg:grid-cols-12 lg:grid-rows-[1fr_auto_auto_1fr_auto] lg:pb-7 lg:pt-6">
         <h1 className="display-xl relative z-10 text-[clamp(3.2rem,15.4vw,7rem)] leading-[1.14]! lg:col-span-7 lg:row-start-2 lg:text-[clamp(5rem,8.4vw,8.4rem)]">
-          {["Nón bảo hiểm", "Đồng Nai"].map((line, li) => (
+          {["Mũ bảo hiểm", "Đồng Nai"].map((line, li) => (
             // pt/-mt chừa chỗ cho dấu tiếng Việt (Ể, Ồ) để mặt nạ không cắt mất dấu
             <span key={line} className="-mt-[0.2em] block overflow-hidden pt-[0.2em]">
               <motion.span

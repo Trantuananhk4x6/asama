@@ -1,14 +1,13 @@
 export const SITE_CONFIG = {
-  name: "Nón Bảo Hiểm Đồng Nai",
-  shortName: "Nón Bảo Hiểm Đồng Nai",
+  name: "Mũ Bảo Hiểm Đồng Nai",
+  shortName: "Mũ Bảo Hiểm Đồng Nai",
   /** Đơn vị sản xuất & nhận đơn: mọi liên hệ, form và đơn hàng chuyển về xưởng này. */
-  supplier: { name: "Nón Bảo Hiểm Đồng Nai", url: process.env.NEXT_PUBLIC_SITE_URL || "https://nonbaohiemdongnai.vn" },
-  legalName: "Nón Bảo Hiểm Đồng Nai",
-  // TODO: đổi sang tên miền thật khi có (hoặc đặt NEXT_PUBLIC_SITE_URL)
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://nonbaohiemdongnai.vn",
+  supplier: { name: "Mũ Bảo Hiểm Đồng Nai", url: process.env.NEXT_PUBLIC_SITE_URL || "https://xuongsanxuatmubaohiem.vn" },
+  legalName: "Mũ Bảo Hiểm Đồng Nai",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://xuongsanxuatmubaohiem.vn",
   tagline: "Mũ Bảo Hiểm Chuẩn QCVN, Giao Toàn Quốc",
   description:
-    "Nón bảo hiểm Đồng Nai: mũ bảo hiểm nhựa ABS nguyên sinh, tem CR chuẩn QCVN 2:2021, giao toàn quốc. Đồng hành cùng doanh nghiệp, nhận in theo yêu cầu.",
+    "Mũ bảo hiểm Đồng Nai: mũ bảo hiểm nhựa ABS nguyên sinh, tem CR chuẩn QCVN 2:2021, giao toàn quốc. Đồng hành cùng doanh nghiệp, nhận in theo yêu cầu.",
   hotlinePrimary: "0782.088.333",
   hotlineSecondary: "0888.000.336",
   zalo: "https://zalo.me/0782088333",
@@ -19,11 +18,11 @@ export const SITE_CONFIG = {
   region: { name: "Đồng Nai", country: "VN" },
   /** Xưởng sản xuất , nơi nhận hàng hoặc hẹn xem mẫu. */
   address: {
-    street: "Số 4/11A, Đường Lê Thị Kim, Ấp 4, Xã Xuân Thới Sơn",
-    district: "Huyện Hóc Môn",
+    street: "D2A-35 Khu Mahattan, Vinhomes Grand Park",
+    district: "Phường Long Bình",
     city: "TP. Hồ Chí Minh",
     country: "VN",
-    full: "Số 4/11A, Đường Lê Thị Kim, Ấp 4, Xã Xuân Thới Sơn, Huyện Hóc Môn, TP. Hồ Chí Minh",
+    full: "D2A-35 Khu Mahattan, Vinhomes Grand Park, phường Long Bình, TP. HCM",
   },
   sameAs: ["https://zalo.me/0782088333"],
   certifications: ["QCVN 2:2021/BKHCN", "Tem hợp quy CR", "Nhựa ABS nguyên sinh", "Xốp EPS bên trong"],

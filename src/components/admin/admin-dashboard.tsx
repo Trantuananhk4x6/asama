@@ -405,7 +405,7 @@ export function AdminDashboard({
           </h2>
           {initialOrders.length === 0 ? (
             <p className="py-12 text-center text-xs text-zinc-500">
-              Chưa có đơn hàng nào. Thử thêm sản phẩm vào giỏ hoặc gửi báo giá B2B ngoài trang chủ
+              Chưa có đơn hàng nào. Gửi thử một yêu cầu báo giá từ trang Liên hệ
               kèm tham số <code className="rounded bg-zinc-100 px-1">?utm_source=tiktok</code> để
               thấy dữ liệu đổ về đây ngay lập tức!
             </p>

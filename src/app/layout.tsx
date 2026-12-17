@@ -84,7 +84,7 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
     description: SITE_CONFIG.description,
-    images: [{ url: "/images/hero-main.jpg", width: 1200, height: 675, alt: "Nón Bảo Hiểm Đồng Nai" }],
+    images: [{ url: "/images/hero-main.jpg", width: 1200, height: 675, alt: "Mũ Bảo Hiểm Đồng Nai" }],
   },
   robots: {
     index: true,

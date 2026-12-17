@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Phone, ShoppingBag } from "lucide-react";
+import Link from "next/link";
+import { FileText, Phone } from "lucide-react";
 import { formatVND, SITE_CONFIG } from "@/lib/site-config";
-import { useStore, type CartItem } from "@/components/providers/store-provider";
+import type { CartItem } from "@/components/providers/store-provider";
 
 /** Thanh mua hàng dính đáy — chỉ hiện trên mobile sau khi cuộn qua phần đầu trang. */
 export function MobileBuyBar({ item }: { item: CartItem }) {
   const { name, price } = item;
-  const { addToCart } = useStore();
   const [show, setShow] = useState(false);
   useEffect(() => {
     const on = () => setShow(window.scrollY > 620);
@@ -31,9 +31,9 @@ export function MobileBuyBar({ item }: { item: CartItem }) {
           <a href={`tel:${SITE_CONFIG.hotlinePrimary.replace(/\./g, "")}`} aria-label={`Gọi ${SITE_CONFIG.hotlinePrimary}`} className="grid h-12 w-12 place-items-center rounded-full border border-ink">
             <Phone className="h-5 w-5" />
           </a>
-          <button type="button" onClick={() => addToCart(item)} className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-signal px-5 text-[15px] font-bold text-white">
-            <ShoppingBag className="h-4 w-4" /> Thêm vào giỏ
-          </button>
+          <Link href={`/lien-he?mau=${encodeURIComponent(name)}#bao-gia`} className="inline-flex h-12 items-center gap-2 rounded-full bg-signal px-5 text-[15px] font-bold text-white">
+            <FileText className="h-4 w-4" /> Yêu cầu báo giá
+          </Link>
         </div>
       </div>
     </div>

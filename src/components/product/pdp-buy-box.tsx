@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Heart, Phone, ShoppingBag, ShieldCheck, Truck, RefreshCw, Check, Building2, MessageCircle } from "lucide-react";
+import Link from "next/link";
+import { FileText, Heart, Phone, ShieldCheck, Truck, RefreshCw, Check, Building2, MessageCircle } from "lucide-react";
 import { formatVND, SITE_CONFIG } from "@/lib/site-config";
 import { useStore } from "@/components/providers/store-provider";
-import { QtyInput } from "@/components/cart/qty-input";
 import { ShimmerButton } from "@/components/ui/motion-kit";
 
 export interface ProductVariant {
@@ -35,10 +35,9 @@ export function PdpBuyBox({
   variants: ProductVariant[];
   mainImage: string;
 }) {
-  const { addToCart, wishlist, toggleWish } = useStore();
+  const { wishlist, toggleWish } = useStore();
   const saved = wishlist.includes(product.slug);
   const [selectedIdx, setSelectedIdx] = useState(0);
-  const [qty, setQty] = useState(1);
 
   const selected = variants[selectedIdx] || {
     size: "",
@@ -51,19 +50,6 @@ export function PdpBuyBox({
 
   const finalPrice = product.price + (selected.priceDelta || 0);
   const hasPrice = product.price > 0;
-
-  function handleAdd() {
-    addToCart({
-      sku: selected.sku,
-      slug: product.slug,
-      categorySlug: product.categorySlug,
-      name: product.name,
-      variant: variants.length ? `${selected.size}, ${selected.color}` : "Size, màu xưởng tư vấn",
-      price: finalPrice,
-      qty,
-      image: mainImage,
-    });
-  }
 
   return (
     <div className="space-y-5">
@@ -83,7 +69,7 @@ export function PdpBuyBox({
         </div>
         <p className="mt-2 flex items-center gap-2 text-[14px] text-zinc-600">
           <Building2 className="h-4 w-4 shrink-0 text-red-600" />
-          {hasPrice ? "Đặt số lượng lớn cho doanh nghiệp: gọi hoặc nhắn Zalo để có giá riêng." : "Thêm vào giỏ rồi gửi đi, xưởng gọi lại báo giá theo số lượng."}
+          {hasPrice ? "Đặt số lượng lớn cho doanh nghiệp: gọi hoặc nhắn Zalo để có giá riêng." : "Bấm Yêu cầu báo giá, xưởng gọi lại báo giá theo số lượng."}
         </p>
       </div>
 
@@ -127,13 +113,14 @@ export function PdpBuyBox({
         </div>
       )}
 
-      {/* Số lượng, thêm giỏ, lưu mẫu */}
+      {/* Yêu cầu báo giá, lưu mẫu */}
       <div className="flex flex-wrap items-center gap-3">
-        <QtyInput value={qty} onChange={setQty} />
-        <ShimmerButton onClick={handleAdd} className="h-12 flex-1 whitespace-nowrap rounded-full border-0 normal-case text-[15px] shadow-none">
-          <ShoppingBag className="h-4 w-4" />
-          {hasPrice ? `Thêm vào giỏ, ${formatVND(finalPrice * qty)}` : "Thêm vào giỏ"}
-        </ShimmerButton>
+        <Link
+          href={`/lien-he?mau=${encodeURIComponent(product.name)}${variants.length ? `&ban=${encodeURIComponent(`${selected.size}, ${selected.color}`)}` : ""}#bao-gia`}
+          className="inline-flex h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-signal text-[15px] font-bold text-white transition-[filter] hover:brightness-110"
+        >
+          <FileText className="h-4 w-4" /> Yêu cầu báo giá
+        </Link>
         <button
           type="button"
           onClick={() => toggleWish(product.slug, product.name)}

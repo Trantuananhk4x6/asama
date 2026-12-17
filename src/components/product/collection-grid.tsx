@@ -18,7 +18,7 @@ const DESC: Record<string, string> = {
 // Hai ô đầu lớn hơn để khối có nhịp
 const SPAN = ["lg:col-span-6", "lg:col-span-6", "lg:col-span-4", "lg:col-span-4", "lg:col-span-4", "lg:col-span-6", "lg:col-span-6"];
 /** Trang chủ đã có kệ riêng, trang đặt hàng không nên kéo khách đi chỗ khác. */
-const HIDDEN = ["/", "/gio-hang"];
+const HIDDEN = ["/"];
 
 /** Bộ sưu tập theo dòng mũ, nằm cuối thân trang. */
 export function CollectionGrid() {

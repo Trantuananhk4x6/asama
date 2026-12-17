@@ -20,7 +20,7 @@ export function ProcessChapter() {
       <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
         <div className="mb-10 grid gap-6 lg:mb-14 lg:grid-cols-12 lg:items-end">
           <h2 id="quy-trinh-h" className="display-xl text-[clamp(2.7rem,6vw,5.4rem)] leading-[1.12]! lg:col-span-7">
-            Từ logo đến chiếc nón <span className="text-signal">trên đầu</span>
+            Từ logo đến chiếc mũ <span className="text-signal">trên đầu</span>
           </h2>
           <div className="lg:col-span-5">
             <p className="text-[17px] leading-relaxed text-zinc-700">Đồng hành cùng doanh nghiệp: người nhận đơn, người thiết kế và người đứng máy đều ở cùng một xưởng.</p>

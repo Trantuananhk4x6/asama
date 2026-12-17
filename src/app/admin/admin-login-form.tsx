@@ -42,7 +42,7 @@ export function AdminLoginForm({ configured }: { configured: boolean }) {
         </span>
         <div>
           <h1 className="text-xl font-extrabold text-zinc-950">Đăng nhập Quản trị</h1>
-          <p className="text-xs text-zinc-600">Khu vực quản trị nội bộ — Nón Bảo Hiểm Đồng Nai</p>
+          <p className="text-xs text-zinc-600">Khu vực quản trị nội bộ — Mũ Bảo Hiểm Đồng Nai</p>
         </div>
       </div>
 

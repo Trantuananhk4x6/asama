@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckCircle2, Send } from "lucide-react";
 import { useStore } from "@/components/providers/store-provider";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 const AREAS = ["Biên Hòa", "Long Thành", "Nhơn Trạch", "Trảng Bom", "Long Khánh", "Vĩnh Cửu", "Thống Nhất", "Xuân Lộc", "Khu vực khác"];
-const NEEDS = ["Mua lẻ vài chiếc", "Đặt số lượng cho doanh nghiệp / trường học", "Nhận in theo yêu cầu", "Cần tư vấn chọn mũ"];
+const NEEDS = ["Báo giá theo mẫu", "Mua lẻ vài chiếc", "Đặt số lượng cho doanh nghiệp / trường học", "Nhận in theo yêu cầu", "Cần tư vấn chọn mũ"];
 
 /** Form xin tư vấn: gửi về /api/orders (loại b2b_quote), server chuyển tiếp cho xưởng. */
 export function ContactForm({ compact = false, source = "form" }: { compact?: boolean; source?: string }) {
@@ -14,10 +14,22 @@ export function ContactForm({ compact = false, source = "form" }: { compact?: bo
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [area, setArea] = useState(AREAS[0]);
-  const [need, setNeed] = useState(NEEDS[3]);
+  const [need, setNeed] = useState(NEEDS[NEEDS.length - 1]);
   const [note, setNote] = useState("");
+  const [wanted, setWanted] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [error, setError] = useState("");
+
+  // Từ nút "Yêu cầu báo giá" ở thẻ sản phẩm: /lien-he?mau=<tên mẫu>&ban=<size, màu>
+  useEffect(() => {
+    if (compact) return;
+    const q = new URLSearchParams(window.location.search);
+    const m = q.get("mau")?.trim().slice(0, 140);
+    if (!m) return;
+    const v = q.get("ban")?.trim().slice(0, 60);
+    setWanted(v ? `${m} (${v})` : m);
+    setNeed("Báo giá theo mẫu");
+  }, [compact]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -33,7 +45,7 @@ export function ContactForm({ compact = false, source = "form" }: { compact?: bo
           phone,
           address: area,
           items: [],
-          note: `[${source}] ${need}${note ? ` — ${note}` : ""}`.slice(0, 480),
+          note: `[${source}] ${need}${wanted ? ` — Mẫu: ${wanted}` : ""}${note ? ` — ${note}` : ""}`.slice(0, 480),
           utm,
         }),
       });
@@ -62,8 +74,9 @@ export function ContactForm({ compact = false, source = "form" }: { compact?: bo
 
   const field = "h-12 w-full rounded-xl border border-zinc-400 bg-white px-4 text-[16px] text-ink placeholder:text-zinc-500 transition-colors hover:border-zinc-600 focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15";
   return (
-    <form onSubmit={submit} className="rounded-2xl border border-zinc-200 bg-white p-5 text-ink shadow-[0_24px_48px_-28px_rgba(27,26,28,.45)] sm:p-6" aria-label={compact ? "Form nhận tư vấn nhanh" : "Form nhận tư vấn"}>
-      <p className="font-display text-xl font-semibold leading-tight">Để lại số điện thoại, xưởng gọi lại tư vấn</p>
+    <form id={compact ? undefined : "bao-gia"} onSubmit={submit} className="rounded-2xl border border-zinc-200 bg-white p-5 text-ink shadow-[0_24px_48px_-28px_rgba(27,26,28,.45)] sm:p-6" aria-label={compact ? "Form nhận tư vấn nhanh" : "Form nhận tư vấn"}>
+      <p className="font-display text-xl font-semibold leading-tight">{wanted ? "Yêu cầu báo giá" : "Để lại số điện thoại, xưởng gọi lại tư vấn"}</p>
+      {wanted && <p className="mt-2 rounded-xl bg-hazard/40 px-3 py-2 text-[14px] font-semibold">Mẫu: {wanted}</p>}
       <div className="mt-4 grid gap-3">
         <label className="block">
           <span className="mb-1 block text-[13px] font-bold">Họ tên</span>

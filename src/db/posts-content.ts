@@ -1,7 +1,7 @@
 /**
  * Nội dung 4 bài cẩm nang đã viết lại.
  * Chỉ dùng kiến thức chung về mũ bảo hiểm và thông tin nhà sản xuất đã công bố trên web
- * (nhựa ABS nguyên sinh, xốp EPS, tem CR, xưởng Hóc Môn, nhận in theo yêu cầu).
+ * (nhựa ABS nguyên sinh, xốp EPS, tem CR, xưởng Long Bình, nhận in theo yêu cầu).
  * Không có số liệu khảo sát/thử nghiệm riêng.
  */
 export type PostContent = {
@@ -19,9 +19,9 @@ export type PostContent = {
 };
 
 const AUTHOR = {
-  authorName: "Đội ngũ Nón Bảo Hiểm Đồng Nai",
+  authorName: "Đội ngũ Mũ Bảo Hiểm Đồng Nai",
   authorJobTitle: "Tư vấn mũ bảo hiểm",
-  authorCredential: "Xưởng sản xuất tại Xuân Thới Sơn, Hóc Môn, TP.HCM",
+  authorCredential: "Xưởng sản xuất tại Vinhomes Grand Park, phường Long Bình, TP.HCM",
 };
 export { AUTHOR };
 
@@ -35,7 +35,7 @@ export const NEW_POSTS: PostContent[] = [
     tldr: "Một chiếc mũ tốt cần đủ ba thứ: vỏ cứng, lớp xốp hấp thụ va đập dày chắc và quai cài đúng cách. Chọn đúng kiểu mũ cho thói quen đi lại, đo đúng size, kiểm tra tem CR rồi mới mua.",
     coverImage: "/images/banners/quality.jpg",
     metaTitle: "Cẩm nang chọn mũ bảo hiểm: kiểu mũ, size, tem CR",
-    metaDescription: "Hướng dẫn chọn mũ bảo hiểm cho người đi xe máy: phân biệt các kiểu mũ, đo size, kiểm tra tem CR và dùng mũ đúng cách. Viết bởi xưởng sản xuất Nón Bảo Hiểm Đồng Nai.",
+    metaDescription: "Hướng dẫn chọn mũ bảo hiểm cho người đi xe máy: phân biệt các kiểu mũ, đo size, kiểm tra tem CR và dùng mũ đúng cách. Viết bởi xưởng sản xuất Mũ Bảo Hiểm Đồng Nai.",
     content: `## Một chiếc mũ bảo hiểm gồm những gì
 Mũ bảo hiểm tốt có ba bộ phận cùng làm việc. Thiếu hoặc kém một bộ phận, cả chiếc mũ mất tác dụng.
 - **Vỏ ngoài:** chịu va đập trực tiếp và phân tán lực ra diện rộng. Vỏ làm từ nhựa ABS nguyên sinh cứng, bề mặt đều, ít ọp ẹp khi ấn hai bên.
@@ -155,7 +155,7 @@ CR là dấu hợp quy. Với mũ bảo hiểm cho người đi mô tô, xe máy
 - Nơi bán không trả lời được về nguồn gốc và chứng nhận.
 
 ## Mua ở đâu cho yên tâm
-Ưu tiên nơi bán công khai thông tin nhà sản xuất, cho xem tem và cho đổi size. Mũ được sản xuất tại xưởng Xuân Thới Sơn, Hóc Môn và dán tem hợp quy CR. Bạn có thể xem tại [danh mục mũ bảo hiểm](/mu-bao-hiem) hoặc ghé xưởng để cầm mẫu thực tế.
+Ưu tiên nơi bán công khai thông tin nhà sản xuất, cho xem tem và cho đổi size. Mũ được sản xuất tại xưởng Vinhomes Grand Park, Long Bình và dán tem hợp quy CR. Bạn có thể xem tại [danh mục mũ bảo hiểm](/mu-bao-hiem) hoặc ghé xưởng để cầm mẫu thực tế.
 
 Xem thêm [cẩm nang chọn mũ bảo hiểm](/blog/cam-nang-mu-bao-hiem).`,
     faqs: [

@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Quản trị nội dung & đơn hàng",
-  description: "Trang quản trị nội bộ của Nón Bảo Hiểm Đồng Nai.",
+  description: "Trang quản trị nội bộ của Mũ Bảo Hiểm Đồng Nai.",
   robots: { index: false, follow: false },
 };
 

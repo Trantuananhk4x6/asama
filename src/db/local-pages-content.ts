@@ -1,10 +1,10 @@
 /**
  * Trang khu vực Đồng Nai. Không có số liệu, dự án hay cam kết giao hàng chưa có nguồn.
- * Địa chỉ nhận hàng là xưởng sản xuất Nón Bảo Hiểm Đồng Nai (địa chỉ thật); khu vực phục vụ là Đồng Nai.
+ * Địa chỉ nhận hàng là xưởng sản xuất Mũ Bảo Hiểm Đồng Nai (địa chỉ thật); khu vực phục vụ là Đồng Nai.
  */
 export const HOTLINE = "0782.088.333";
 const CITY = "Đồng Nai";
-const ADDRESS = "Giao từ xưởng (Xuân Thới Sơn, Hóc Môn, TP.HCM) đến tận nơi tại Đồng Nai";
+const ADDRESS = "Giao từ xưởng (Vinhomes Grand Park, Long Bình, TP.HCM) đến tận nơi tại Đồng Nai";
 const DELIVERY = "Thời gian và phí giao được xác nhận khi đặt hàng. Gọi hoặc nhắn Zalo để chốt.";
 
 type Row = { slug: string; where: string; areas: string; angle: string; faqExtra: { q: string; a: string } };

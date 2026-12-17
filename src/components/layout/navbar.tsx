@@ -6,7 +6,7 @@ import { BrandLogo } from "@/components/layout/brand-logo";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Heart, ShoppingBag, Menu, Search, ChevronDown, Phone } from "lucide-react";
+import { Heart, Menu, Search, ChevronDown, Phone } from "lucide-react";
 import { useStore } from "@/components/providers/store-provider";
 import { SITE_CONFIG } from "@/lib/site-config";
 
@@ -20,7 +20,7 @@ const DropList = dynamic(() => overlays().then((m) => m.DropList), { ssr: false 
 export type NavLink = { href: string; title: string; desc: string };
 
 export const CATS = [
-  { href: "/mu-bao-hiem/kinh-am", title: "Kính âm", desc: "Nón nửa đầu và 3/4 có kính ẩn, kéo xuống khi cần.", image: "/images/studio/visor-navy.jpg" },
+  { href: "/mu-bao-hiem/kinh-am", title: "Kính âm", desc: "Mũ nửa đầu và 3/4 có kính ẩn, kéo xuống khi cần.", image: "/images/studio/visor-navy.jpg" },
   { href: "/mu-bao-hiem/nua-dau", title: "Nửa đầu 1/2", desc: "Gọn nhẹ, thoáng khí, dễ in thương hiệu theo yêu cầu.", image: "/images/studio/half-red.jpg" },
   { href: "/mu-bao-hiem/ba-phan-tu", title: "3/4 đầu", desc: "Che phủ tai và gáy, có bản kính chắn gió dài.", image: "/images/studio/three-quarter-clear.jpg" },
   { href: "/mu-bao-hiem/fullface", title: "Fullface", desc: "Bảo vệ toàn bộ đầu, thái dương và cằm.", image: "/images/studio/fullface-black.jpg" },
@@ -57,7 +57,7 @@ export const MOBILE_LINKS = [...AREAS.slice(0, 5), ...BIZ, ...HELP.slice(0, 3)].
 export const SEARCH_TAGS = ["Fullface", "Nửa đầu", "3/4 đầu", "Kính âm", "Xe đạp", "Trẻ em"];
 
 export function Navbar() {
-  const { cartCount, setCartOpen, wishlist } = useStore();
+  const { wishlist } = useStore();
   const pathname = usePathname();
   const router = useRouter();
   const [mega, setMega] = useState(false);
@@ -145,7 +145,7 @@ export function Navbar() {
       >
         <div className="mx-auto grid h-[68px] max-w-[1400px] grid-cols-[auto_1fr_auto] items-center gap-6 px-4 sm:px-8">
           {/* Trang chủ là trang tĩnh nặng nhất (~30 KB RSC + JS): chỉ tải trước khi khách có ý bấm, không tải ngay khi logo hiện ra ở mọi trang. */}
-          <IntentLink href="/" className="flex shrink-0 items-center" aria-label="Nón Bảo Hiểm Đồng Nai — Trang chủ">
+          <IntentLink href="/" className="flex shrink-0 items-center" aria-label="Mũ Bảo Hiểm Đồng Nai — Trang chủ">
             <BrandLogo />
           </IntentLink>
 
@@ -207,20 +207,6 @@ export function Navbar() {
                 <span className="absolute -right-2 -top-2 grid h-5 min-w-5 place-items-center rounded-full bg-signal px-1 text-[11px] font-bold text-white">{wishlist.length}</span>
               )}
             </Link>
-
-            <button
-              type="button"
-              onClick={() => setCartOpen(true)}
-              aria-label={`Giỏ hàng${cartCount ? `, ${cartCount} sản phẩm` : ""}`}
-              className="relative inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-2 border-ink bg-ink text-paper transition-colors hover:bg-signal"
-            >
-              <ShoppingBag className="h-[18px] w-[18px]" />
-              {cartCount > 0 && (
-                <span className="absolute -right-2 -top-2 grid h-5 min-w-5 place-items-center rounded-full bg-hazard px-1 text-[11px] font-bold text-ink">
-                  {cartCount}
-                </span>
-              )}
-            </button>
 
             <button
               type="button"

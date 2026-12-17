@@ -2,41 +2,21 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Heart, ShoppingBag, Star } from "lucide-react";
+import { FileText, Heart, Star } from "lucide-react";
 import type { Product } from "@/db/schema";
 import { formatVND } from "@/lib/site-config";
 import { themeOf } from "@/lib/category-theme";
 import { useStore } from "@/components/providers/store-provider";
 
-type Variant = { size: string; color: string; colorHex: string; sku: string; priceDelta?: number };
-
 export function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
-  const { addToCart, wishlist, toggleWish } = useStore();
+  const { wishlist, toggleWish } = useStore();
   const images: string[] = JSON.parse(product.imagesJson || "[]");
   const mainImage = images[0] || "/images/helmet-a152.jpg";
-  const variants: Variant[] = JSON.parse(product.variantsJson || "[]");
   const href = `/mu-bao-hiem/${product.categorySlug}/${product.slug}`;
   const theme = themeOf(product.categorySlug);
   const saved = wishlist.includes(product.slug);
   const hasPrice = product.price > 0;
   const sizes = "(max-width:640px) 46vw, (max-width:1024px) 46vw, 25vw";
-
-  function handleQuickAdd() {
-    const first = variants[0];
-    addToCart(
-      {
-        sku: first?.sku || product.sku,
-        slug: product.slug,
-        categorySlug: product.categorySlug,
-        name: product.name,
-        variant: first ? `${first.size}, ${first.color}` : "Size, màu xưởng tư vấn",
-        price: product.price + (first?.priceDelta || 0),
-        qty: 1,
-        image: mainImage,
-      },
-      { open: false },
-    );
-  }
 
   return (
     <article className="group relative flex h-full flex-col overflow-clip rounded-2xl border border-zinc-200 bg-white transition-[border-color,box-shadow] duration-300 hover:border-zinc-400 hover:shadow-[0_18px_40px_-24px_rgba(27,26,28,.5)]">
@@ -83,14 +63,13 @@ export function ProductCard({ product, priority = false }: { product: Product; p
               <span className="text-[13px] font-normal text-zinc-500 line-through">{formatVND(product.compareAtPrice)}</span>
             )}
           </p>
-          <button
-            type="button"
-            onClick={handleQuickAdd}
-            aria-label={`Thêm ${product.name} vào giỏ`}
-            className="mt-2.5 inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-ink px-3 text-[13px] font-bold text-paper transition-colors hover:bg-signal sm:text-[14px]"
+          <Link
+            href={`/lien-he?mau=${encodeURIComponent(product.name)}#bao-gia`}
+            aria-label={`Yêu cầu báo giá ${product.name}`}
+            className="mt-2.5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ink px-3 text-[13px] font-bold text-paper transition-colors hover:bg-signal sm:text-[14px]"
           >
-            <ShoppingBag className="h-4 w-4 shrink-0" /> Thêm vào giỏ
-          </button>
+            <FileText className="h-4 w-4 shrink-0" /> Yêu cầu báo giá
+          </Link>
         </div>
       </div>
     </article>

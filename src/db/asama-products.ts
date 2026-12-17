@@ -66,7 +66,7 @@ export async function applyAsamaCatalog() {
     await db.insert(products).values({
       slug: it.slug,
       sku: `${it.model || ABBR[it.category]}-${order + 1}`,
-      name, categorySlug: it.category, brand: "Nón Bảo Hiểm Đồng Nai",
+      name, categorySlug: it.category, brand: "Mũ Bảo Hiểm Đồng Nai",
       price: 0, compareAtPrice: null, b2bPrice: 0, b2bMinQty: 1, stock: 0, availability: "InStock",
       ratingValue: 0, reviewCount: 0, tldr, description: md,
       imagesJson: JSON.stringify(it.images.map(cdn)),

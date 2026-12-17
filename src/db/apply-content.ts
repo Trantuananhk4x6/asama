@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { eq, notInArray } from "drizzle-orm";
 import { db } from "./index";
 import { posts, products, reviews, orders } from "./schema";
 import { NEW_POSTS, AUTHOR } from "./posts-content";
@@ -27,6 +27,9 @@ export async function applyRewrittenContent() {
       metaTitle: p.metaTitle, metaDescription: p.metaDescription, publishedAt: today, updatedAt: today,
     }).onConflictDoNothing();
   }
+
+  // Xóa bài mẫu cũ không nằm trong bộ nội dung đã viết lại.
+  await db.delete(posts).where(notInArray(posts.slug, [...NEW_POSTS.map((p) => p.slug), ...EXTRA_POSTS.map((p) => p.slug)]));
 
   // Website mới: chưa có đánh giá hay đơn hàng thật, xóa dữ liệu mẫu để không hiển thị sao và đơn giả.
   await db.delete(reviews);
