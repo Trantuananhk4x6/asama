@@ -16,7 +16,7 @@ async function main() {
   console.log("Connecting to database:", safeTarget);
   await ensureDatabaseReady();
   await seedDatabase();
-  console.log("Done! All ASAMA Helmet data synced to Turso.");
+  console.log("Done! Data synced to Turso.");
   process.exit(0);
 }
 
