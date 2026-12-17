@@ -37,7 +37,7 @@ const MODELS: Model[] = [
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const STEP_MS = 5000;
+const STEP_MS = 3000;
 
 const stageBg = (m: Model) => `radial-gradient(circle at var(--sx) var(--sy), ${m.light} 0%, ${m.base} 52%)`;
 
@@ -56,7 +56,6 @@ export function Hero() {
   const show = (n: number) =>
     setStage((s) => (s.active === n ? s : { active: n, prev: s.active }));
   const pick = (n: number) => {
-    setPlaying(false);
     show((n + MODELS.length) % MODELS.length);
   };
 
@@ -66,14 +65,10 @@ export function Hero() {
     return () => clearTimeout(t);
   }, []);
 
-  // Tự giới thiệu đúng một vòng rồi dừng ở mẫu đầu; rê chuột hoặc focus thì tạm dừng, tự chọn thì dừng hẳn.
+  // Đổi mẫu liên tục; rê chuột hoặc focus vào hàng chọn mũ thì tạm dừng, nút tạm dừng thì dừng hẳn.
   useEffect(() => {
     if (!playing || hold || reduced) return;
-    const t = setTimeout(() => {
-      const next = (active + 1) % MODELS.length;
-      show(next);
-      if (next === 0) setPlaying(false);
-    }, STEP_MS);
+    const t = setTimeout(() => show((active + 1) % MODELS.length), STEP_MS);
     return () => clearTimeout(t);
   }, [playing, hold, reduced, active]);
 
@@ -95,10 +90,6 @@ export function Hero() {
       aria-label="Giới thiệu các dòng mũ bảo hiểm"
       style={{ "--fg": m.fg, "--stage": m.base, background: stageBg(MODELS[prev]) } as CSSProperties}
       className="relative isolate overflow-hidden text-(--fg) transition-colors duration-500 [--sx:50%] [--sy:38%] lg:[--sx:73%] lg:[--sy:44%]"
-      onPointerEnter={(e) => e.pointerType === "mouse" && setHold(true)}
-      onPointerLeave={() => setHold(false)}
-      onFocus={() => setHold(true)}
-      onBlur={() => setHold(false)}
     >
       <motion.div
         key={active}
@@ -197,7 +188,14 @@ export function Hero() {
 
         {/* chọn dòng mũ */}
         <div className="mt-5 flex flex-col items-center gap-3 lg:flex-row lg:items-end lg:gap-8 lg:col-span-12 lg:row-start-5 lg:mt-7">
-          <div role="group" aria-label="Chọn dòng mũ" className="grid w-full grid-cols-5 gap-1 sm:w-auto sm:gap-4">
+          <div
+            role="group"
+            aria-label="Chọn dòng mũ"
+            onPointerEnter={(e) => e.pointerType === "mouse" && setHold(true)}
+            onPointerLeave={() => setHold(false)}
+            onFocus={(e) => e.target.matches(":focus-visible") && setHold(true)}
+            onBlur={() => setHold(false)}
+            className="grid w-full grid-cols-5 gap-1 sm:w-auto sm:gap-4">
             {MODELS.map((x, n) => (
               <button key={x.name} type="button" aria-pressed={n === active} onClick={() => pick(n)} className="group flex cursor-pointer flex-col items-center gap-2 rounded-2xl text-[13px] font-bold focus-visible:outline-(--fg) sm:w-[84px] sm:text-[14px]">
                 <span
