@@ -3,8 +3,8 @@ import Link from "next/link";
 import { ArrowUpRight, BadgeCheck, Factory, PenTool, Truck } from "lucide-react";
 
 const STEPS = [
-  { t: "Gửi logo & số lượng", d: "Gửi file logo, màu thương hiệu và số lượng qua Zalo hoặc điện thoại. Xưởng tư vấn kiểu dáng phù hợp ngân sách.", img: "/images/banners/half.jpg", Icon: PenTool, from: "#e2474a", to: "#9f141b" },
-  { t: "Tư vấn & duyệt mẫu", d: "Xưởng tư vấn kiểu mũ, màu và cách in, rồi bạn duyệt mẫu trước khi vào sản xuất.", img: "/images/banners/logo-print.jpg", Icon: BadgeCheck, from: "#3d6291", to: "#152a46" },
+  { t: "Gửi logo & số lượng", d: "Gửi file logo, màu thương hiệu và số lượng qua Zalo hoặc điện thoại. Xưởng tư vấn kiểu dáng phù hợp ngân sách.", img: "/images/banners/step-1.jpg", Icon: PenTool, from: "#e2474a", to: "#9f141b" },
+  { t: "Tư vấn & duyệt mẫu", d: "Xưởng tư vấn kiểu mũ, màu và cách in, rồi bạn duyệt mẫu trước khi vào sản xuất.", img: "/images/banners/step-2.jpg", Icon: BadgeCheck, from: "#3d6291", to: "#152a46" },
   { t: "Sản xuất tại xưởng", d: "Đúc vỏ ABS nguyên sinh, ghép xốp EPS, sơn và in theo yêu cầu. Mỗi lô kiểm tra trước khi dán tem CR.", img: "/images/banners/workshop.jpg", Icon: Factory, from: "#35847c", to: "#0c3f3b" },
   { t: "Giao hàng toàn quốc", d: "Đóng gói theo lô và giao đến nơi bạn ở trên cả nước. Thời gian và phí giao xác nhận khi chốt đơn.", img: "/images/banners/delivery.jpg", Icon: Truck, from: "#c9761f", to: "#7a3d0a" },
 ];
